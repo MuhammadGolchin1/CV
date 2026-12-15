@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/vazirmatn';
 import * as english from './resume.js';
@@ -85,23 +85,29 @@ function Highlights({ items }) {
   );
 }
 
+function observeCardEntrances(selector, bottomInset) {
+  const cards = document.querySelectorAll(selector);
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.replace('reveal-pending', 'reveal-enter');
+      observer.unobserve(target);
+      target.addEventListener('animationend', () => target.classList.remove('reveal-enter'), { once: true });
+    }
+  }, { rootMargin: `0px 0px -${bottomInset}px` });
+
+  cards.forEach((card) => {
+    observer.observe(card);
+    card.classList.add('reveal-pending');
+  });
+
+  return () => {
+    observer.disconnect();
+    cards.forEach((card) => card.classList.remove('reveal-pending', 'reveal-enter'));
+  };
+}
+
 function Experience({ currentRole, samanRole, previousRoles, heading }) {
-  useEffect(() => {
-    if (typeof IntersectionObserver !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        target.classList.add('role-enter');
-        target.addEventListener('animationend', () => target.classList.remove('role-enter'), { once: true });
-      }
-    });
-
-    document.querySelectorAll('#experience article').forEach((role) => observer.observe(role));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section className="content-section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">{heading}</h2>
@@ -211,6 +217,18 @@ function App() {
     document.title = ui.pageTitle;
     document.querySelector('meta[name="description"]').content = ui.description;
   }, [language, ui]);
+
+  useLayoutEffect(() => {
+    if (typeof IntersectionObserver !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Let the card's text enter the viewport before starting the animation.
+    const stopMetrics = observeCardEntrances('.metric', 32);
+    const stopRoles = observeCardEntrances('#experience article', 88);
+    return () => {
+      stopMetrics();
+      stopRoles();
+    };
+  }, []);
 
   function switchLanguage() {
     setLanguage(nextLanguage);
