@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/vazirmatn';
 import * as english from './resume.js';
@@ -49,9 +49,8 @@ function Intro({ profile, metrics, ui }) {
     <>
       <section className="hero" aria-labelledby="name">
         <div className="hero-copy">
-          <p className="hero-role">{profile.title}</p>
           <h1 id="name">{profile.name}</h1>
-          <p className="hero-subtitle">{profile.previousTitle}</p>
+          <h2 className="hero-role">{profile.title}</h2>
           <p className="hero-summary">{profile.summary}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#experience">{ui.viewExperience}</a>
@@ -62,13 +61,13 @@ function Intro({ profile, metrics, ui }) {
         </div>
         <div className="hero-visual">
           <div className="portrait-frame">
-            <img className="portrait" src={`${publicPath}mohammad-golchin.jpg`} alt={profile.name} width="450" height="450" fetchPriority="high" />
+            <img className="portrait" src={`${publicPath}muhammad-golchin.jpg`} alt={profile.name} width="450" height="450" fetchPriority="high" />
           </div>
         </div>
       </section>
       <dl className="metrics" aria-label={ui.highlights}>
-        {metrics.map(({ value, label }) => (
-          <div className="metric" key={label}>
+        {metrics.map(({ id, value, label }) => (
+          <div className="metric" key={id}>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>
@@ -87,6 +86,22 @@ function Highlights({ items }) {
 }
 
 function Experience({ currentRole, samanRole, previousRoles, heading }) {
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        target.classList.add('role-enter');
+        target.addEventListener('animationend', () => target.classList.remove('role-enter'), { once: true });
+      }
+    });
+
+    document.querySelectorAll('#experience article').forEach((role) => observer.observe(role));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="content-section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">{heading}</h2>
@@ -113,6 +128,8 @@ function Experience({ currentRole, samanRole, previousRoles, heading }) {
           <span>{samanRole.status}</span>
         </p>
         <p className="role-summary">{samanRole.summary}</p>
+        <p className="role-outcome">{samanRole.outcome}</p>
+        <p className="role-summary">{samanRole.operations}</p>
         <Highlights items={samanRole.highlights} />
       </article>
       <div className="career-history">

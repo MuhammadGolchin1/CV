@@ -1,6 +1,6 @@
 export const ui = {
-  pageTitle: 'Mohammad Golchin | Product Manager',
-  description: 'Mohammad Golchin, Product Owner at Charisma Health and former software engineer. Experience, skills, education, and contact information.',
+  pageTitle: 'Muhammad Golchin | Product Manager',
+  description: 'Muhammad Golchin is a product manager in digital health, insurance and credit with five years of software engineering experience.',
   navigation: 'Résumé sections',
   skipLink: 'Skip to content',
   experience: 'Work experience',
@@ -17,10 +17,9 @@ export const ui = {
 };
 
 export const profile = {
-  name: 'Mohammad Golchin',
-  title: 'Product Manager',
-  previousTitle: 'Former Software Engineer',
-  summary: 'I bring five years of software engineering experience and knowledge of business strategy to product management. I work across product and engineering to turn ideas into products.',
+  name: 'Muhammad Golchin',
+  title: 'Product Manager | Digital Health, Insurance & Credit',
+  summary: 'I draw on five years of software engineering experience and a background in business strategy to take products from discovery to launch.',
 };
 
 export const contacts = {
@@ -49,23 +48,21 @@ export const samanRole = {
   product: 'Saman Health',
   period: 'Jan 2025 – Nov 2026',
   status: 'Project closed',
-  summary: 'I led Saman Health, a health insurance platform, from concept to a tested MVP, then delivered the operational version in one PI cycle.',
+  summary: 'I built a no-code MVP for Saman Health, a health insurance platform, and tested it with users. Based on their feedback, we coded and delivered the production version with Next.js and Node.js in one planning interval (PI).',
+  outcome: 'By the end of my time at Saman Health, we had provided 1,000 consultations and screened 300 people in a single round.',
+  operations: 'In my final few months, I served as both Product Manager and Operations Manager and led the operations team.',
   highlights: [
-    'Defined the product vision around better health outcomes for insured members and greater efficiency across the healthcare ecosystem.',
-    'Drove early adoption with over 1,000 user visits and helped facilitate health screening for more than 1,000 people.',
-    'Led product discovery through market research, benchmarking, user interviews, and hypothesis validation.',
-    'Built a no-code MVP, designed key user journeys, and tested assumptions with users.',
-    'Used insights from MVP testing to deliver an operational product with Next.js and Node.js within one PI cycle.',
-    'Owned backlog management, prioritization, PRDs, user stories, sprint planning, and execution.',
-    'Facilitated daily meetings, planning, grooming, and retrospectives while coordinating engineering, business, and insurance teams.',
-    'Used my full-stack engineering background to bridge product and engineering.',
+    'Set a product vision focused on better health outcomes for insured members and more efficient care.',
+    'Researched the market, compared similar products and interviewed users to test assumptions and design key user journeys.',
+    'Prioritized the backlog, wrote PRDs and user stories, and managed sprint planning and delivery.',
+    'Coordinated engineering, business and insurance teams through daily meetings, backlog refinement and retrospectives.',
   ],
 };
 
 export const metrics = [
-  { value: '5 years', label: 'Software engineering experience' },
-  { value: '1,000+', label: 'User visits at Saman Health' },
-  { value: '1,000+', label: 'People screened through Saman Health' },
+  { id: 'consultations', value: '1,000', label: 'Consultations at Saman Health' },
+  { id: 'screenings', value: '300', label: 'People screened in one round at Saman Health' },
+  { id: 'engineering', value: '5 years', label: 'Software engineering experience' },
 ];
 
 export const previousRoles = [

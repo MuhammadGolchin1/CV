@@ -1,4 +1,4 @@
-# Mohammad Golchin Résumé
+# Muhammad Golchin Résumé
 
 A one-page React résumé built with Vite, with English and Persian versions. Use the language button in the header to switch between them. The browser remembers the last language selected.
 
